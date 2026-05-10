@@ -1,0 +1,15 @@
+election:
+  name: "제9회 전국동시지방선거 - 서울특별시장"
+  date: "2026-06-03"
+
+candidates:
+  - bloc: conservative
+    name: 오세훈
+    party: 국민의힘
+    incumbent: true
+    note: "현직 4선 시장, 3선 도전"
+  - bloc: democratic
+    name: 정원오
+    party: 더불어민주당
+    incumbent: false
+    note: "성동구청장, 양자대결 일관 우위 (2/13~5/5 트렌드)"
