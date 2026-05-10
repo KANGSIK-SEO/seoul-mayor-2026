@@ -1,0 +1,44 @@
+{
+  "election": {
+    "name": "제9회 전국동시지방선거 - 서울특별시장",
+    "date": "2026-06-03"
+  },
+  "candidates": [
+    {
+      "bloc": "conservative",
+      "name": "오세훈",
+      "party": "국민의힘",
+      "incumbent": true,
+      "note": "현직 4선 시장, 3선 도전"
+    },
+    {
+      "bloc": "democratic",
+      "name": "정원오",
+      "party": "더불어민주당",
+      "incumbent": false,
+      "note": "성동구청장, 양자대결 일관 우위 (2/13~5/5 트렌드)"
+    }
+  ],
+  "blend": {
+    "conservative": 43.61,
+    "democratic": 56.19,
+    "centrist": 0.2
+  },
+  "win_probability": {
+    "conservative": 0.02,
+    "democratic": 99.98,
+    "centrist": 0.0
+  },
+  "winner": {
+    "winner_bloc": "democratic",
+    "winner_candidate": "정원오",
+    "winner_party": "더불어민주당",
+    "winner_share": 56.19,
+    "runner_up_bloc": "conservative",
+    "runner_up_candidate": "오세훈",
+    "runner_up_share": 43.61,
+    "margin_pp": 12.58,
+    "confidence": "High (안정 우세)"
+  },
+  "build_date": "2026-05-10"
+}

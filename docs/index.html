@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울시장 2026 선거 예측</title>
+<meta property="og:title" content="서울시장 2026 선거 예측 대시보드">
+<meta property="og:description" content="공공데이터 기반 앙상블 예측 — 정원오 우세">
+<style>
+  :root {
+    --conservative: #d62728;
+    --democratic: #1f77b4;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #e0e3e8;
+    --winner: #1f77b4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  header { text-align: center; padding: 40px 16px 24px; }
+  h1 { margin: 0 0 8px; font-size: 32px; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  .dday {
+    display: inline-block; margin-top: 16px;
+    background: var(--winner); color: #fff; padding: 8px 24px;
+    border-radius: 999px; font-weight: 700; font-size: 18px;
+  }
+  .winner-card {
+    background: var(--card); border-radius: 16px; padding: 32px;
+    margin: 24px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-top: 6px solid var(--winner);
+  }
+  .winner-name { font-size: 36px; font-weight: 800; color: var(--winner); margin-bottom: 4px; }
+  .winner-party { color: var(--muted); margin-bottom: 16px; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .metric { background: var(--bg); padding: 16px; border-radius: 8px; }
+  .metric-label { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+  .metric-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  section {
+    background: var(--card); border-radius: 16px; padding: 24px;
+    margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  h2 { margin-top: 0; font-size: 20px; }
+  img.chart { width: 100%; height: auto; border-radius: 8px; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: var(--bg); font-weight: 600; color: var(--muted); }
+  td.cons { color: var(--conservative); font-weight: 600; }
+  td.dem { color: var(--democratic); font-weight: 600; }
+  .scroll-table { max-height: 500px; overflow-y: auto; }
+  details { background: var(--bg); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  .source-list { font-size: 14px; }
+  .source-list a { color: var(--democratic); text-decoration: none; }
+  .source-list a:hover { text-decoration: underline; }
+  .caveat { background: #fff8e1; border-left: 4px solid #f39c12; padding: 16px; border-radius: 8px; margin: 16px 0; }
+  footer { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+    .winner-name { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>🗳️ 서울시장 2026 선거 예측</h1>
+  <div class="subtitle">제9회 전국동시지방선거 - 서울특별시장 · 투표일 2026-06-03</div>
+  <div class="dday">D-24</div>
+</header>
+
+<div class="winner-card">
+  <div class="metric-label">당선 예측</div>
+  <div class="winner-name">정원오</div>
+  <div class="winner-party">더불어민주당 · High (안정 우세)</div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">예상 득표율</div>
+      <div class="metric-value">56.19%</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">2위 (오세훈)</div>
+      <div class="metric-value">43.61%</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">격차</div>
+      <div class="metric-value">+12.58%p</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Monte Carlo 승률</div>
+      <div class="metric-value">99.98%</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>📊 진영별 최종 득표율 · 승률</h2>
+  <img class="chart" src="final.png" alt="최종 분포 및 Monte Carlo 승률">
+</section>
+
+<section>
+  <h2>📈 여론조사 추세 (실데이터 4건)</h2>
+  <img class="chart" src="poll_trend.png" alt="여론조사 추세선">
+  <details>
+    <summary>📋 여론조사 원본 데이터</summary>
+    <table>
+      <thead><tr><th>조사일</th><th>기관</th><th>표본수</th><th>보수(오)%</th><th>진보(정)%</th><th>미정%</th></tr></thead>
+      <tbody><tr><td>2025-12-22</td><td>여론조사공정</td><td>801</td><td>49.0</td><td>42.5</td><td>8.5</td></tr>
+<tr><td>2026-02-13</td><td>한국리서치_MBC</td><td>801</td><td>36.0</td><td>40.0</td><td>24.0</td></tr>
+<tr><td>2026-04-29</td><td>코리아리서치_MBC</td><td>800</td><td>32.0</td><td>48.0</td><td>20.0</td></tr>
+<tr><td>2026-05-05</td><td>조원C&AI_스트레이트뉴스</td><td>802</td><td>38.0</td><td>50.2</td><td>11.8</td></tr></tbody>
+    </table>
+  </details>
+</section>
+
+<section>
+  <h2>🗺️ 자치구별 보수-진보 격차</h2>
+  <img class="chart" src="districts.png" alt="자치구별 격차도">
+  <details>
+    <summary>🗂️ 25개 자치구 전체 표 (펼치기)</summary>
+    <div class="scroll-table">
+      <table>
+        <thead><tr><th>자치구</th><th>보수%</th><th>진보%</th><th>격차(%p)</th></tr></thead>
+        <tbody><tr><td>서초구</td><td>53.20</td><td>46.30</td><td class='cons'>+6.90</td></tr>
+<tr><td>강남구</td><td>51.36</td><td>48.14</td><td class='cons'>+3.22</td></tr>
+<tr><td>송파구</td><td>45.83</td><td>53.67</td><td class='dem'>-7.84</td></tr>
+<tr><td>용산구</td><td>45.40</td><td>54.10</td><td class='dem'>-8.70</td></tr>
+<tr><td>양천구</td><td>42.96</td><td>56.54</td><td class='dem'>-13.58</td></tr>
+<tr><td>강동구</td><td>42.29</td><td>57.21</td><td class='dem'>-14.92</td></tr>
+<tr><td>성동구</td><td>42.26</td><td>57.24</td><td class='dem'>-14.98</td></tr>
+<tr><td>종로구</td><td>41.94</td><td>57.56</td><td class='dem'>-15.62</td></tr>
+<tr><td>마포구</td><td>41.89</td><td>57.61</td><td class='dem'>-15.72</td></tr>
+<tr><td>중구</td><td>41.24</td><td>58.26</td><td class='dem'>-17.02</td></tr>
+<tr><td>강서구</td><td>41.07</td><td>58.44</td><td class='dem'>-17.37</td></tr>
+<tr><td>동작구</td><td>40.77</td><td>58.73</td><td class='dem'>-17.96</td></tr>
+<tr><td>성북구</td><td>40.45</td><td>59.06</td><td class='dem'>-18.61</td></tr>
+<tr><td>영등포구</td><td>40.41</td><td>59.09</td><td class='dem'>-18.68</td></tr>
+<tr><td>서대문구</td><td>40.25</td><td>59.25</td><td class='dem'>-19.00</td></tr>
+<tr><td>노원구</td><td>40.24</td><td>59.26</td><td class='dem'>-19.02</td></tr>
+<tr><td>광진구</td><td>40.08</td><td>59.43</td><td class='dem'>-19.35</td></tr>
+<tr><td>은평구</td><td>39.82</td><td>59.68</td><td class='dem'>-19.86</td></tr>
+<tr><td>도봉구</td><td>39.73</td><td>59.77</td><td class='dem'>-20.04</td></tr>
+<tr><td>구로구</td><td>39.37</td><td>60.14</td><td class='dem'>-20.77</td></tr>
+<tr><td>동대문구</td><td>39.28</td><td>60.22</td><td class='dem'>-20.94</td></tr>
+<tr><td>중랑구</td><td>38.77</td><td>60.73</td><td class='dem'>-21.96</td></tr>
+<tr><td>강북구</td><td>38.61</td><td>60.89</td><td class='dem'>-22.28</td></tr>
+<tr><td>금천구</td><td>37.99</td><td>61.52</td><td class='dem'>-23.53</td></tr>
+<tr><td>관악구</td><td>37.18</td><td>62.33</td><td class='dem'>-25.15</td></tr></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<div class="grid-2">
+  <section>
+    <h2>📐 모델·방법론</h2>
+    <p style="font-size: 14px; line-height: 1.7;">
+      <b>앙상블 가중치</b><br>
+      여론조사 60% + 인구통계 회귀 30% + 2022 결과 anchor 10%<br><br>
+      <b>여론조사 집계</b><br>
+      반감기 14일 최신성 가중치 × √n 표본수 가중치<br><br>
+      <b>인구통계 모델</b><br>
+      RidgeCV 회귀, 5변수 (인구·고령자·소득·주택·1인가구)<br>
+      R² 0.80 (보수) / 0.82 (진보)<br><br>
+      <b>시뮬레이션</b><br>
+      Monte Carlo n=10,000, σ=±2.5%p
+    </p>
+  </section>
+
+  <section>
+    <h2>🔗 데이터 출처</h2>
+    <div class="source-list">
+      <p>
+      • <b>인구</b>: <a href="https://ko.wikipedia.org/wiki/서울특별시의_행정_구역" target="_blank" rel="noopener">위키피디아 서울 행정구역</a><br>
+      • <b>2022 자치구별 결과 (13구)</b>: <a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1006772805" target="_blank" rel="noopener">SBS 뉴스</a><br>
+      • <b>여론조사 ① 12/22</b>: <a href="https://www.munhwa.com/article/11556464" target="_blank" rel="noopener">문화일보 (여론조사공정)</a><br>
+      • <b>여론조사 ② 2/13</b>: <a href="https://imnews.imbc.com/news/2026/politics/article/6801176_36911.html" target="_blank" rel="noopener">MBC (한국리서치)</a><br>
+      • <b>여론조사 ③ 4/29</b>: <a href="https://imnews.imbc.com/news/2026/politics/article/6819190_36911.html" target="_blank" rel="noopener">MBC (코리아리서치)</a><br>
+      • <b>여론조사 ④ 5/5</b>: <a href="https://www.straightnews.co.kr/news/articleView.html?idxno=301726" target="_blank" rel="noopener">스트레이트뉴스 (조원C&AI)</a>
+      </p>
+    </div>
+  </section>
+</div>
+
+<div class="caveat">
+  <b>⚠️ 한계 (정직한 caveat)</b><br>
+  ① 자치구별 12개구는 SBS 13개구와 시 평균(59.05%) 매칭으로 calibrated 추정값<br>
+  ② 인구통계 변수 중 4개(고령자·소득·주택·1인가구)는 추정값. 열린데이터광장 API 키 연결 권장<br>
+  ③ 여론조사 4건 중 1건(12/22)은 다자조사. 양자/다자 혼합 편향 가능성<br>
+  ④ 이 모델은 학습용·예측 보조 도구이며, 실제 결과를 보장하지 않습니다.
+</div>
+
+<footer>
+  마지막 빌드: 2026-05-10 ·
+  소스: <a href="https://github.com/KANGSIK-SEO/seoul-mayor-2026" target="_blank" rel="noopener">github.com/KANGSIK-SEO/seoul-mayor-2026</a>
+  <br>Made with 🤖 Claude Code
+</footer>
+
+</div>
+</body>
+</html>
